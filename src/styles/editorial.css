@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-void: #000000;
+    --bg-obsidian: #0a0a0b;
+    --bg-elevated: #0d0d10;
+    --bg-surface: #131317;
+    --bg-card: #16161b;
+    --bg-footer: #070708;
+    --bg-chrome: rgba(10, 10, 11, 0.96);
+    --ink-bone: #f2efe9;
+    --ink-secondary: #c9c3b8;
+    --ink-muted: #9e998e;
+    --ink-dim: #6b675f;
+    --accent-bronze: #c9a46b;
+    --accent-contrast: #0a0a0b;
+    --btn-primary-bg: #f2efe9;
+    --btn-primary-ink: #0a0a0b;
+    --rule-hairline: rgba(242, 239, 233, 0.11);
+    --rule-strong: rgba(242, 239, 233, 0.22);
+    --grid-line: rgba(242, 239, 233, 0.035);
+    --watermark-ink: rgba(242, 239, 233, 0.045);
+
+    /* Work gallery contrast stage */
+    --work-bg: #eae4da;
+    --work-card: #f4eee4;
+    --work-ink: #0e0e10;
+    --work-secondary: #35322d;
+    --work-muted: #524d45;
+    --work-accent: #7d5e32;
+    --work-rule: rgba(14, 14, 16, 0.14);
+  }
+
+  :root[data-theme='light'] {
+    --bg-void: #f5f2eb;
+    --bg-obsidian: #f5f2eb;
+    --bg-elevated: #efece3;
+    --bg-surface: #ffffff;
+    --bg-card: #faf8f4;
+    --bg-footer: #eae5db;
+    --bg-chrome: rgba(245, 242, 235, 0.96);
+    --ink-bone: #111111;
+    --ink-secondary: #2b2926;
+    --ink-muted: #57534c;
+    --ink-dim: #78736a;
+    --accent-bronze: #d14925;
+    --accent-contrast: #ffffff;
+    --btn-primary-bg: #111111;
+    --btn-primary-ink: #f5f2eb;
+    --rule-hairline: rgba(17, 17, 17, 0.1);
+    --rule-strong: rgba(17, 17, 17, 0.22);
+    --grid-line: rgba(17, 17, 17, 0.045);
+    --watermark-ink: rgba(17, 17, 17, 0.055);
+
+    /* Work gallery bright warm paper clone */
+    --work-bg: #f5f2eb;
+    --work-card: #ffffff;
+    --work-ink: #111111;
+    --work-secondary: #2b2926;
+    --work-muted: #57534c;
+    --work-accent: #d14925;
+    --work-rule: rgba(17, 17, 17, 0.12);
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-bone);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-bone);
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 64px;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent-bronze);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis smooth scroll base integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Tactile subtle grain overlay promoted to static GPU layer */
+.obsidian-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  transform: translateZ(0);
+  contain: strict;
+}
+
+/* Subtle architectural grid background */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Masked text containment */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.mask-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-bronze);
+  opacity: 0.55;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask-line-inner,
+  [data-reveal],
+  [data-clip-reveal] {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}
