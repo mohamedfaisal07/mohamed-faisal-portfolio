@@ -59,6 +59,7 @@ Every scroll interaction is built on a centralized motion design system (`src/mo
 | :--- | :--- | :--- | :--- |
 | **Niyaz Opticals** | Commercial eyewear storefront, prescription lens configurator, online checkout, order tracking, and store admin portal. | [niyazopticals.me](https://www.niyazopticals.me/) | [Repository](https://github.com/mohamedfaisal07/NiyazOpticals.com) |
 | **borrow.io** | Personal lending & borrowing ledger tracking items and shared expenses with private check-in reminders separate from agreed return dates. | [borrow-io.vercel.app](https://borrow-io.vercel.app/) | [Repository](https://github.com/mohamedfaisal07/borrow.io) |
+| **StayStronge** | Personalized fitness & nutrition platform with daily macro tracking, weekly meal plans, set-by-set training volume, and AI Coach. | [staystronge-delta.vercel.app](https://staystronge-delta.vercel.app/) | — |
 
 ---
 

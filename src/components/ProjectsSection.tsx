@@ -4,7 +4,7 @@ import { portfolioData, ProjectCaseStudy } from '../data/portfolio';
 import { ensureGsapRegistered, gsap, ScrollTrigger } from '../motion/gsapRegistry';
 import { MOTION_DURATION, MOTION_EASE } from '../motion/tokens';
 import { useSmoothScroll } from '../motion/useSmoothScroll';
-import { BorrowIoPreview, NiyazOpticalPreview } from './ProjectPreviews';
+import { BorrowIoPreview, NiyazOpticalPreview, StayStrongePreview } from './ProjectPreviews';
 
 export const ProjectsSection: React.FC = () => {
   const { setScrollLocked, reducedMotion } = useSmoothScroll();
@@ -245,7 +245,11 @@ export const ProjectsSection: React.FC = () => {
                   <span className="text-[var(--work-accent)]">LEDGER</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>03 · SYSTEM BLUEPRINTS</span>
+                  <span>03 · STAYSTRONGE</span>
+                  <span className="text-[var(--work-accent)]">FITNESS AI</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>04 · SYSTEM BLUEPRINTS</span>
                   <span className="text-[var(--work-accent)]">3 PATTERNS</span>
                 </div>
               </div>
@@ -263,8 +267,10 @@ export const ProjectsSection: React.FC = () => {
                     <div data-h-parallax="" className="will-change-transform">
                       {project.previewVariant === 'niyaz' ? (
                         <NiyazOpticalPreview />
-                      ) : (
+                      ) : project.previewVariant === 'borrow' ? (
                         <BorrowIoPreview />
+                      ) : (
+                        <StayStrongePreview />
                       )}
                     </div>
                   </div>
@@ -334,26 +340,28 @@ export const ProjectsSection: React.FC = () => {
                         <Layers className="h-3.5 w-3.5" />
                         <span>Specs</span>
                       </button>
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 border border-[var(--work-rule)] px-3.5 py-2.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--work-muted)] transition-colors duration-300 hover:border-[var(--work-ink)] hover:text-[var(--work-ink)]"
-                      >
-                        <span>GitHub</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 border border-[var(--work-rule)] px-3.5 py-2.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--work-muted)] transition-colors duration-300 hover:border-[var(--work-ink)] hover:text-[var(--work-ink)]"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
               </article>
             ))}
 
-            {/* Slide 3: Core System Blueprints Spread (Same height as project cards) */}
+            {/* Slide 4: Core System Blueprints Spread (Same height as project cards) */}
             <div className="flex w-full shrink-0 flex-col justify-between border border-[var(--work-rule)] bg-[var(--work-card)] p-6 md:p-7 lg:h-[536px] lg:w-[44vw] lg:min-w-[440px] lg:max-w-[540px]">
               <div>
                 <div className="border-b border-[var(--work-rule)] pb-3 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--work-accent)]">
-                  03 / CORE SYSTEM BLUEPRINTS
+                  04 / CORE SYSTEM BLUEPRINTS
                 </div>
                 <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-[var(--work-ink)]">
                   Reusable Architecture Patterns
@@ -463,7 +471,11 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-3 border-t border-[var(--rule-hairline)] pt-5 sm:grid-cols-2">
+            <div
+              className={`mt-10 grid grid-cols-1 gap-3 border-t border-[var(--rule-hairline)] pt-5 ${
+                selectedProject.repoUrl ? 'sm:grid-cols-2' : ''
+              }`}
+            >
               <a
                 href={selectedProject.liveUrl}
                 target="_blank"
@@ -473,15 +485,17 @@ export const ProjectsSection: React.FC = () => {
                 <span>Open Live Site</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <a
-                href={selectedProject.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex w-full items-center justify-center gap-2 border border-[var(--rule-strong)] px-5 py-3.5 font-mono-tech text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-bone)] transition-colors hover:border-[var(--accent-bronze)] hover:text-[var(--accent-bronze)]"
-              >
-                <span>GitHub Repo</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              {selectedProject.repoUrl && (
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex w-full items-center justify-center gap-2 border border-[var(--rule-strong)] px-5 py-3.5 font-mono-tech text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-bone)] transition-colors hover:border-[var(--accent-bronze)] hover:text-[var(--accent-bronze)]"
+                >
+                  <span>GitHub Repo</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Clock, Eye } from 'lucide-react';
+import { ArrowUpRight, Clock, Dumbbell, Eye } from 'lucide-react';
 
 export const NiyazOpticalPreview: React.FC = () => {
   const [activeShot, setActiveShot] = useState<'storefront' | 'story'>('storefront');
@@ -191,6 +191,90 @@ export const BorrowIoPreview: React.FC = () => {
                 {entry.amount}
               </span>
             </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const StayStrongePreview: React.FC = () => {
+  const [activeView, setActiveView] = useState<'dashboard' | 'training' | 'nutrition'>('dashboard');
+
+  const viewMap = {
+    dashboard: {
+      src: '/images/staystronge-dashboard.jpg',
+      alt: 'StayStronge Today daily energy and protein, carbs, fat macro tracking dashboard',
+      caption: 'Today Macro & Energy Tracker',
+    },
+    training: {
+      src: '/images/staystronge-training.jpg',
+      alt: 'StayStronge Every Rep Adds Up strength training hero',
+      caption: 'Training & Weekly Volume',
+    },
+    nutrition: {
+      src: '/images/staystronge-nutrition.jpg',
+      alt: 'StayStronge Plan Once Eat Well personalized meal planning',
+      caption: 'Weekly Meal Planner',
+    },
+  }[activeView];
+
+  return (
+    <div className="relative overflow-hidden border border-[var(--work-rule)] bg-[#0C0D0E] text-[#F2EFE9] shadow-xl">
+      {/* Top Window Chrome */}
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#08090A] px-4 py-2 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#9E998E]">
+        <div className="flex items-center gap-2">
+          <Dumbbell className="h-3.5 w-3.5 text-[#B8FF2A]" />
+          <span className="text-[#F2EFE9]">STAYSTRONGE · AI COACH &amp; MACROS</span>
+        </div>
+        <a
+          href="https://staystronge-delta.vercel.app/"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 text-[#B8FF2A] transition-colors hover:text-[#F2EFE9]"
+        >
+          <span>staystronge-delta.vercel.app</span>
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+      </div>
+
+      {/* Overflow-Hidden Parallax Image Frame */}
+      <a
+        href="https://staystronge-delta.vercel.app/"
+        target="_blank"
+        rel="noreferrer"
+        className="group relative block overflow-hidden border-b border-white/10 bg-[#08090A]"
+        aria-label="Open StayStronge live web app"
+      >
+        <div className="transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+          <img
+            data-h-img=""
+            src={viewMap.src}
+            alt={viewMap.alt}
+            className="aspect-[16/9.6] w-full scale-[1.08] object-cover object-top will-change-transform"
+          />
+        </div>
+      </a>
+
+      {/* Interactive 3-View Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#111214] px-4 py-3">
+        <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#9E998E]">
+          {viewMap.caption}
+        </span>
+        <div className="flex gap-1.5">
+          {(['dashboard', 'training', 'nutrition'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setActiveView(tab)}
+              className={`border px-2.5 py-1 font-mono-tech text-[10px] uppercase tracking-wider transition-colors ${
+                activeView === tab
+                  ? 'border-[#B8FF2A] bg-[#B8FF2A] text-[#0A0A0B]'
+                  : 'border-white/15 text-[#C9C3B8] hover:border-white/35'
+              }`}
+            >
+              {tab}
+            </button>
           ))}
         </div>
       </div>

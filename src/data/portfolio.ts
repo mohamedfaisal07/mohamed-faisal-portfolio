@@ -17,14 +17,14 @@ export interface ProjectCaseStudy {
   tagline: string;
   category: string;
   liveUrl: string;
-  repoUrl: string;
+  repoUrl?: string;
   heroImage?: string;
   role: string;
   summary: string;
   architectureNote: string;
   highlights: string[];
   stack: string[];
-  previewVariant: 'niyaz' | 'borrow';
+  previewVariant: 'niyaz' | 'borrow' | 'staystronge';
 }
 
 export interface SkillItem {
@@ -175,7 +175,7 @@ export const portfolioData = {
   projects: [
     {
       id: 'niyaz-opticals',
-      index: '01 / 02',
+      index: '01 / 03',
       title: 'Niyaz Opticals',
       tagline: 'Eyewear shopping, from discovery to delivery.',
       category: 'Commercial E-Commerce & Store Admin',
@@ -196,7 +196,7 @@ export const portfolioData = {
     },
     {
       id: 'borrow-io',
-      index: '02 / 02',
+      index: '02 / 03',
       title: 'borrow.io',
       tagline: 'Who has your stuff? A personal ledger for things and money.',
       category: 'Personal Lending & Settlement Ledger',
@@ -215,6 +215,26 @@ export const portfolioData = {
       ],
       stack: ['JavaScript', 'HTML5', 'CSS3', 'Google OAuth', 'Vercel'],
       previewVariant: 'borrow',
+    },
+    {
+      id: 'staystronge',
+      index: '03 / 03',
+      title: 'StayStronge',
+      tagline: 'Eat smart. Train hard. Personalized nutrition, training & AI coaching.',
+      category: 'AI Fitness & Nutrition Web Platform',
+      liveUrl: 'https://staystronge-delta.vercel.app/',
+      role: 'Creator & Full-Stack Engineer',
+      summary:
+        'Personalized fitness and nutrition web app combining a live daily energy and macro tracker, goal-driven weekly meal planning, set-by-set workout volume tracking, and an AI Coach.',
+      architectureNote:
+        'Engineered around goal-oriented macro computation (kcal, protein, carbs, fat), weekly meal plan generation around budget & ingredients, workout set logging, and Dark/Light theme support.',
+      highlights: [
+        'Daily energy & macro dashboard tracking kcal, protein, carbs, and fat',
+        'Weekly meal plans built around food preferences, ingredients & budget',
+        'Strength set logging, weekly training volume tracking & AI Coach',
+      ],
+      stack: ['React', 'TypeScript', 'AI Coach', 'Macro Engine', 'Vercel'],
+      previewVariant: 'staystronge',
     },
   ] as ProjectCaseStudy[],
 
